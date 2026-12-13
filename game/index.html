@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LANTERN MAZE — 96 mazes, 8 worlds, 14 mechanics, 5 modes</title>
+<meta name="description" content="A fog-of-war lantern maze game: 96 solver-verified mazes across 8 worlds — keys and locked doors, portals, currents, sentries, moving walls, switches, spikes, one-way gates, ice, crumbling floors, braziers, treasure chests and the Warden. Campaign, Daily Maze, Time Trial ghost racing, Endless Descent and Zen Explorer.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #05070c; color: #eaf0ff;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    overflow: hidden;
+  }
+  #wrap {
+    height: 100%; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 8px;
+  }
+  canvas {
+    width: min(100vw, calc(100vh * 16 / 9));
+    height: auto; aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    box-shadow: 0 18px 60px rgba(0,0,0,0.65);
+    touch-action: none;
+    background: #0d1420;
+  }
+  #hint { font-size: 13px; color: #8fa2c4; text-align: center; padding: 0 12px; }
+  /* Screenshot staging: canvas exactly 1280x720 at the origin, no hint. */
+  body.shot #wrap { gap: 0; justify-content: flex-start; }
+  body.shot canvas {
+    width: 1280px; height: 720px; aspect-ratio: auto;
+    border-radius: 0; box-shadow: none;
+  }
+  body.shot #hint { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="720" tabindex="0" role="application"
+    aria-label="Lantern Maze game. Use arrow keys or WASD to move through the maze toward the glowing exit. Tab and Enter navigate menus. P pauses, R restarts, M mutes."></canvas>
+  <div id="hint">LANTERN MAZE — reach the glowing EXIT; your lantern only lights where you have been.
+    Arrows / WASD / click explored ground to walk · Tab + Enter for menus · P pause · R restart · M mute</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
